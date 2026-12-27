@@ -796,7 +796,7 @@ body.dk-big .p-queue,body.dk-big .p-find{padding-top:40px}
 /* 18/12 (user) : la teinte de la photo descend sur la page ; plus de bandeau noir « Retour » au-dessus de la photo */
 .chtop{--tnt:color-mix(in srgb,var(--cht,var(--raised)) 60%,var(--night));position:relative;margin:calc(-1 * env(safe-area-inset-top,0px) - 12px) -16px 0;padding:0 16px 26px;background:center 18%/cover no-repeat,var(--raised)}
 .chtop:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,0) 42%,color-mix(in srgb,var(--tnt) 55%,transparent) 66%,color-mix(in srgb,var(--tnt) 88%,var(--night)) 84%,var(--night) 100%)}   /* la photo se fond sous le nom et les boutons (façon Apple Music) */
-.chtop .chhero{margin-left:-16px;margin-right:-16px}
+.chtop .chhero{margin-left:-16px;margin-right:-16px}.chtop[data-ch="andrew"]{background-position:76% 18%!important}
 .chhero .perbk{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .chhero.sans{min-height:200px}
 .chh-in{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 16px 14px}
@@ -2864,7 +2864,7 @@ function renderDetail(it) {
       <button class="btn" data-act="pledit" data-pl="${it.id}" ${ids.length ? '' : 'disabled'}>${S.plEdit === it.id ? ic('check', 18) + 'Terminé' : ic('pencil', 18) + 'Modifier'}</button>
       <button class="btn" data-act="plmenu" data-pl="${it.id}" aria-label="Renommer ou supprimer">${ic('more', 18)}</button></div>` : it.type === 'fav' && ids.length ? `<div class="pl-acts one">
       <button class="btn" data-act="pledit" data-pl="fav">${S.plEdit === 'fav' ? ic('check', 18) + 'Terminé' : ic('pencil', 18) + 'Modifier'}</button></div>` : ''}</div>
-  <div${ids.length && S.plEdit && S.plEdit === (it.type === 'pl' ? it.id : it.type === 'fav' ? 'fav' : '') ? ` data-reorder="${list}"` : ''}>${ids.length ? body : `<p class="empty">${it.type === 'pl' ? 'Playlist vide.<br>Touche « Ajouter » pour y mettre des chants,<br>ou « ⋯ » pendant l’écoute d’un chant.' : it.type === 'imported' ? 'Aucun fichier audio sur cet iPhone.' : it.type === 'chanter' && CH[it.id].avenir ? 'Chants à venir.' : 'Pas encore de chants ici.<br>Envoie-les-moi et je les range dans cette rubrique.'}</p>`}</div>`;
+  <div${ids.length && S.plEdit && S.plEdit === (it.type === 'pl' ? it.id : it.type === 'fav' ? 'fav' : '') ? ` data-reorder="${list}"` : ''}>${ids.length ? body : `<p class="empty">${it.type === 'pl' ? 'Playlist vide.<br>Touche « Ajouter » pour y mettre des chants,<br>ou « ⋯ » pendant l’écoute d’un chant.' : it.type === 'imported' ? 'Aucun fichier audio sur cet iPhone.' : it.type === 'chanter' && CH[it.id].avenir ? 'Chants à venir…<br>Pour l’instant, il n’a que des mahraganat 🎤' : 'Pas encore de chants ici.<br>Envoie-les-moi et je les range dans cette rubrique.'}</p>`}</div>`;
 }
 function render(keepScroll) {
   const r = S.route, top = r.stack[r.stack.length - 1];
